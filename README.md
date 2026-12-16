@@ -6,7 +6,7 @@
 
 i make discord bots and small web things.
 
-most of my time goes into [grief](https://grief.lat) — a discord bot with a dashboard, its own cdn and more commands than i can keep track of. my portfolio is at [ryan.ong](https://ryan.ong).
+most of my time goes into [grief](https://grief.lat) — a discord bot with a dashboard, its own cdn and more commands than i can keep track of. my portfolio is at [ryancan.cyou](https://ryancan.cyou).
 
 [![Better Stack Badge](https://incidents.betterstack.com/status-badges/v2/monitor/366kz.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
 
