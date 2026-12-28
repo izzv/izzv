@@ -6,11 +6,11 @@
  * SVG: it asks GraphQL for contributions and repository languages, then draws
  * the card with no header. Run it from the repository root:
  *
- *   node scripts/profile-card.mjs
+ *   PROFILE_TOKEN=... node scripts/profile-card.mjs
  *
- * It reads PROFILE_TOKEN first, then GITHUB_TOKEN. GITHUB_TOKEN only sees
- * public data; PROFILE_TOKEN should be a personal access token that can read
- * private repositories so private work is counted too.
+ * It requires PROFILE_TOKEN, a personal access token that can read private
+ * repositories, so private work is counted. The built-in GITHUB_TOKEN does not
+ * work here: GitHub returns 0 contributions to it.
  */
 
 import { readFile, writeFile } from "node:fs/promises";
@@ -24,8 +24,6 @@ const API = "https://api.github.com/graphql";
 const LOGIN = (process.env.PROFILE_LOGIN || "izzv").trim();
 const TAGLINE = "discord bots and small web things";
 const PROFILE_TOKEN = (process.env.PROFILE_TOKEN || "").trim();
-const FALLBACK_TOKEN = (process.env.GITHUB_TOKEN || "").trim();
-const TOKEN = PROFILE_TOKEN || FALLBACK_TOKEN;
 
 const FONT =
   "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
@@ -131,7 +129,7 @@ async function graphql(variables) {
   const response = await fetch(API, {
     method: "POST",
     headers: {
-      authorization: `bearer ${TOKEN}`,
+      authorization: `bearer ${PROFILE_TOKEN}`,
       "content-type": "application/json",
       "user-agent": "izzv-profile-card",
     },
@@ -242,7 +240,6 @@ async function collectStats() {
   return {
     name: user.name || LOGIN,
     login: LOGIN,
-    private: Boolean(PROFILE_TOKEN),
     updated: end,
     year: Number(calendar?.totalContributions) || 0,
     week,
@@ -360,10 +357,6 @@ export function buildCard(stats) {
     })
     .join("\n");
 
-  const privateStats = Boolean(stats?.private);
-  const footerLeft = privateStats
-    ? "mostly private work · refreshed daily"
-    : "public data only · add PROFILE_TOKEN secret";
   const initial = escapeXml(displayName.trim().charAt(0).toUpperCase() || "?");
   const aria = escapeXml(
     `${displayName} (@${login}) on GitHub: ${number.format(year)} contributions in the last 12 months, ${number.format(week)} this week, ${averageText} per day over the last 30 days, a ${streak}-day current streak with a best of ${bestStreak} days, top language ${topLanguage}`,
@@ -408,7 +401,7 @@ ${langSvg}
 
   <line x1="32" y1="398" x2="868" y2="398" stroke="#1c1d26"/>
   <g font-family="${FONT}" font-size="11" fill="#565966">
-    <text x="32" y="418">${footerLeft}</text>
+    <text x="32" y="418">mostly private work · refreshed daily</text>
     <text x="868" y="418" text-anchor="end">updated ${dateText(updated)}</text>
   </g>
 </svg>
@@ -419,15 +412,9 @@ async function main() {
   const argument = process.argv.find((value) => value.startsWith("--input="));
   const input = argument?.slice("--input=".length);
 
-  if (!input && !TOKEN) {
-    console.warn(
-      "No token is set; leaving card.svg unchanged. Set PROFILE_TOKEN to a token with private repository read access so private work is counted.",
-    );
-    return;
-  }
-  if (!input && !PROFILE_TOKEN && FALLBACK_TOKEN) {
-    console.warn(
-      "PROFILE_TOKEN is not set. Using GITHUB_TOKEN, so private contributions and private repositories are not counted. Add a PROFILE_TOKEN secret to include them.",
+  if (!input && !PROFILE_TOKEN) {
+    throw new Error(
+      "PROFILE_TOKEN is not set. Add it as a repository secret: a classic personal access token with the repo and read:user scopes.",
     );
   }
 
