@@ -4,9 +4,13 @@
  *
  * The profile repository only gets the SVG. This script is the source of that
  * SVG: it asks GraphQL for contributions and repository languages, then draws
- * the same card with no header. Run it from the repository root with a
- * `PROFILE_TOKEN` secret that can read the private repositories; the scheduled
- * workflow does that every morning.
+ * the card with no header. Run it from the repository root:
+ *
+ *   node scripts/profile-card.mjs
+ *
+ * It reads PROFILE_TOKEN first, then GITHUB_TOKEN. GITHUB_TOKEN only sees
+ * public data; PROFILE_TOKEN should be a personal access token that can read
+ * private repositories so private work is counted too.
  */
 
 import { readFile, writeFile } from "node:fs/promises";
@@ -18,16 +22,22 @@ const ROOT = path.dirname(HERE);
 const CARD = path.join(ROOT, "card.svg");
 const API = "https://api.github.com/graphql";
 const LOGIN = (process.env.PROFILE_LOGIN || "izzv").trim();
-const TOKEN = (process.env.PROFILE_TOKEN || "").trim();
+const TAGLINE = "discord bots and small web things";
+const PROFILE_TOKEN = (process.env.PROFILE_TOKEN || "").trim();
+const FALLBACK_TOKEN = (process.env.GITHUB_TOKEN || "").trim();
+const TOKEN = PROFILE_TOKEN || FALLBACK_TOKEN;
 
 const FONT =
   "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+
+const WEEKS_SHOWN = 26;
 
 const LANGUAGE_COLOURS = {
   JavaScript: "#f1e05a",
   TypeScript: "#3178c6",
   CSS: "#663399",
   HTML: "#e34c26",
+  MDX: "#fcb32c",
   Python: "#3572a5",
   Shell: "#89e051",
   Vue: "#41b883",
@@ -41,13 +51,27 @@ const LANGUAGE_COLOURS = {
   C: "#555555",
   "C#": "#178600",
   "Jupyter Notebook": "#da5b0b",
+  GLSL: "#5686a5",
+  Dockerfile: "#384d54",
+  PowerShell: "#2f6fb3",
+  Batchfile: "#c1f12e",
+  VBScript: "#15dcdc",
+  Swift: "#f05138",
+  Kotlin: "#a97bff",
+  Astro: "#ff5a03",
 };
+
+const HEAT_COLOURS = ["#15161e", "#1e2c4f", "#2c4b93", "#4a78d8", "#86b0ff"];
+const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const MONTHS_LONG = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
 const QUERY = `
   query ProfileCard($login: String!, $after: String) {
     user(login: $login) {
+      name
       contributionsCollection {
         contributionCalendar {
+          totalContributions
           weeks {
             contributionDays {
               date
@@ -98,11 +122,9 @@ function shiftDate(iso, days) {
 
 const number = new Intl.NumberFormat("en-US");
 
-function percentText(value) {
-  const percent = Number(value) || 0;
-  return percent > 0 && percent < 1
-    ? `${percent.toFixed(1)}%`
-    : `${Math.round(percent)}%`;
+function dateText(iso) {
+  const date = new Date(`${iso}T00:00:00Z`);
+  return `${MONTHS_LONG[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }
 
 async function graphql(variables) {
@@ -137,9 +159,8 @@ async function collectStats() {
     page = next?.user?.repositories?.pageInfo;
   }
 
-  const days = (user.contributionsCollection?.contributionCalendar?.weeks ?? []).flatMap(
-    (week) => week.contributionDays ?? [],
-  );
+  const calendar = user.contributionsCollection?.contributionCalendar;
+  const days = (calendar?.weeks ?? []).flatMap((week) => week.contributionDays ?? []);
   const counts = new Map(
     days.map((day) => [String(day.date), Number(day.contributionCount) || 0]),
   );
@@ -157,11 +178,38 @@ async function collectStats() {
 
   const week = sumFrom(7);
   const month = sumFrom(30);
-  let cursor = (counts.get(end) ?? 0) > 0 ? end : shiftDate(end, -1);
+
   let streak = 0;
+  let cursor = (counts.get(end) ?? 0) > 0 ? end : shiftDate(end, -1);
   while ((counts.get(cursor) ?? 0) > 0) {
     streak += 1;
     cursor = shiftDate(cursor, -1);
+  }
+
+  let bestStreak = 0;
+  let run = 0;
+  let previous = null;
+  for (const date of dates) {
+    if ((counts.get(date) ?? 0) <= 0) {
+      run = 0;
+      previous = date;
+      continue;
+    }
+    const adjacent = previous !== null && shiftDate(previous, 1) === date;
+    run = adjacent ? run + 1 : 1;
+    if (run > bestStreak) bestStreak = run;
+    previous = date;
+  }
+
+  const endWeekday = new Date(`${end}T00:00:00Z`).getUTCDay();
+  const start = shiftDate(end, -endWeekday - (WEEKS_SHOWN - 1) * 7);
+  const span = Math.round(
+    (Date.parse(`${end}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86400000,
+  );
+  const activity = [];
+  for (let offset = 0; offset <= span; offset += 1) {
+    const date = shiftDate(start, offset);
+    activity.push({ date, count: counts.get(date) ?? 0 });
   }
 
   const totals = new Map();
@@ -190,80 +238,179 @@ async function collectStats() {
       colour: "#6e6e78",
     });
   }
-  if (!languages.length) {
-    languages.push({ name: "no public languages", pct: 0, colour: "#6e6e78" });
-  }
 
   return {
+    name: user.name || LOGIN,
+    login: LOGIN,
+    private: Boolean(PROFILE_TOKEN),
+    updated: end,
+    year: Number(calendar?.totalContributions) || 0,
     week,
     average: month / 30,
     streak,
-    topLanguage: ordered[0]?.[0] ?? "no public languages",
+    bestStreak,
+    topLanguage: ordered[0]?.[0] ?? "none yet",
     languages,
+    activity,
   };
 }
 
 export function buildCard(stats) {
+  const displayName = String(stats?.name || LOGIN);
+  const login = escapeXml(stats?.login || LOGIN);
+  const name = escapeXml(displayName);
+  const updated = stats?.updated || new Date().toISOString().slice(0, 10);
+  const year = Number(stats?.year) || 0;
   const week = Number(stats?.week) || 0;
   const average = Number(stats?.average) || 0;
   const streak = Number(stats?.streak) || 0;
-  const topLanguage = escapeXml(stats?.topLanguage || "no public languages");
-  const languages = (stats?.languages ?? []).slice(0, 4);
+  const bestStreak = Number(stats?.bestStreak) || 0;
+  const topLanguage = String(stats?.topLanguage || "none yet");
+  const activity = Array.isArray(stats?.activity) ? stats.activity : [];
   const averageText = average.toFixed(1);
-  const streakText = `${streak} day${streak === 1 ? "" : "s"}`;
-  const aria = escapeXml(
-    `${LOGIN}'s GitHub stats: ${number.format(week)} contributions this week, ${averageText} per day, a ${streak}-day streak, top language ${topLanguage}`,
-  );
+  const daysText = (value) => `${value} day${value === 1 ? "" : "s"}`;
 
-  const rows = languages
-    .map((row, index) => {
-      const y = 166 + index * 32;
-      const width = Math.max(
-        row.pct > 0 ? 8 : 0,
-        Math.round(560 * Math.min(100, Math.max(0, Number(row.pct) || 0)) / 100),
+  const rows = (stats?.languages ?? []).slice(0, 4).map((row) => ({
+    name: String(row.name ?? ""),
+    colour: row.colour || "#6e6e78",
+    pct: Math.max(0, Math.min(100, Number(row.pct) || 0)),
+  }));
+  for (const row of rows) row.round = Math.round(row.pct);
+  if (rows.length) {
+    const diff = 100 - rows.reduce((sum, row) => sum + row.round, 0);
+    const biggest = rows.reduce(
+      (best, row, index) => (row.pct > rows[best].pct ? index : best),
+      0,
+    );
+    rows[biggest].round = Math.max(0, rows[biggest].round + diff);
+  }
+  if (!rows.length) rows.push({ name: "no languages yet", colour: "#6e6e78", pct: 0, round: 0 });
+
+  const gridX = 44;
+  const gridY = 264;
+  const pitch = 17;
+  const cell = 13;
+  const cells = [];
+  const labels = [];
+  let columns = 0;
+
+  if (activity.length) {
+    const start = activity[0].date;
+    const startMs = Date.parse(`${start}T00:00:00Z`);
+    let lastMonth = -1;
+    for (const day of activity) {
+      const offset = Math.round((Date.parse(`${day.date}T00:00:00Z`) - startMs) / 86400000);
+      if (offset < 0) continue;
+      const column = Math.floor(offset / 7);
+      const row = offset % 7;
+      columns = Math.max(columns, column + 1);
+      const count = Number(day.count) || 0;
+      const level = count <= 0 ? 0 : count < 10 ? 1 : count < 30 ? 2 : count < 60 ? 3 : 4;
+      cells.push(
+        `<rect x="${gridX + column * pitch}" y="${gridY + row * pitch}" width="${cell}" height="${cell}" rx="3" fill="${HEAT_COLOURS[level]}"/>`,
       );
+    }
+    for (let column = 0; column < columns; column += 1) {
+      const date = shiftDate(start, column * 7);
+      const month = new Date(`${date}T00:00:00Z`).getUTCMonth();
+      if (month !== lastMonth) {
+        labels.push(
+          `<text x="${gridX + column * pitch}" y="${gridY - 10}" font-size="9" font-weight="600" letter-spacing="0.8" fill="#565966">${MONTHS_SHORT[month]}</text>`,
+        );
+        lastMonth = month;
+      }
+    }
+  }
+
+  const gridRight = gridX + (columns || WEEKS_SHOWN) * pitch - (pitch - cell);
+
+  const statColumns = [
+    { label: "CONTRIBUTIONS", value: number.format(year), sub: "last 12 months" },
+    { label: "THIS WEEK", value: number.format(week), sub: "last 7 days" },
+    { label: "DAILY AVERAGE", value: averageText, sub: "last 30 days" },
+    { label: "CURRENT STREAK", value: daysText(streak), sub: "in a row" },
+    { label: "BEST STREAK", value: daysText(bestStreak), sub: "this year" },
+  ];
+  const statSvg = statColumns
+    .map((stat, index) => {
+      const x = 44 + index * 162;
       return [
-        `    <circle cx="50" cy="${y}" r="5" fill="${row.colour || "#6e6e78"}"/>`,
-        `    <text x="66" y="${y + 5}">${escapeXml(row.name)}</text>`,
-        `    <rect x="210" y="${y - 7}" width="560" height="8" rx="4" fill="#1b1b22"/>`,
-        `    <rect x="210" y="${y - 7}" width="${width}" height="8" rx="4" fill="${row.colour || "#6e6e78"}"/>`,
-        `    <text x="856" y="${y + 5}" text-anchor="end" fill="#8b8d97">${percentText(row.pct)}</text>`,
+        `<text x="${x}" y="132" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">${stat.label}</text>`,
+        `<text x="${x}" y="168" font-size="28" font-weight="700" fill="#f5f5f7">${escapeXml(stat.value)}</text>`,
+        `<text x="${x}" y="188" font-size="11" fill="#6f7280">${escapeXml(stat.sub)}</text>`,
       ].join("\n");
     })
     .join("\n");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="288" viewBox="0 0 900 288" role="img" aria-label="${aria}">
-  <rect width="900" height="288" rx="18" fill="#0d0d11"/>
-  <rect x="0.5" y="0.5" width="899" height="287" rx="17.5" fill="none" stroke="#1f1f27"/>
+  const langSvg = rows
+    .map((row, index) => {
+      const top = gridY + index * 30;
+      const width = row.pct > 0 ? Math.max(6, (336 * row.pct) / 100) : 0;
+      return [
+        `<circle cx="525" cy="${top + 5}" r="5" fill="${row.colour}"/>`,
+        `<text x="540" y="${top + 9}" font-size="13" fill="#d5d7de">${escapeXml(row.name)}</text>`,
+        `<text x="856" y="${top + 9}" text-anchor="end" font-size="12" fill="#8b8d97">${row.round}%</text>`,
+        `<rect x="520" y="${top + 16}" width="336" height="7" rx="3.5" fill="#171821"/>`,
+        width > 0
+          ? `<rect x="520" y="${top + 16}" width="${width.toFixed(1)}" height="7" rx="3.5" fill="${row.colour}"/>`
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    })
+    .join("\n");
+
+  const privateStats = Boolean(stats?.private);
+  const footerLeft = privateStats
+    ? "mostly private work · refreshed daily"
+    : "public data only · add PROFILE_TOKEN secret";
+  const initial = escapeXml(displayName.trim().charAt(0).toUpperCase() || "?");
+  const aria = escapeXml(
+    `${displayName} (@${login}) on GitHub: ${number.format(year)} contributions in the last 12 months, ${number.format(week)} this week, ${averageText} per day over the last 30 days, a ${streak}-day current streak with a best of ${bestStreak} days, top language ${topLanguage}`,
+  );
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="436" viewBox="0 0 900 436" role="img" aria-label="${aria}">
+  <title>${aria}</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0e14"/>
+      <stop offset="1" stop-color="#090a0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="436" rx="20" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="899" height="435" rx="19.5" fill="none" stroke="#1f2029"/>
 
   <g font-family="${FONT}">
-    <text x="44" y="32" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">THIS WEEK</text>
-    <text x="44" y="70" font-size="30" font-weight="700" fill="#f5f5f7">${number.format(week)}</text>
-    <text x="44" y="92" font-size="12" fill="#6e6e78">contributions</text>
-
-    <text x="250" y="32" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">DAILY AVERAGE</text>
-    <text x="250" y="70" font-size="30" font-weight="700" fill="#f5f5f7">${averageText}</text>
-    <text x="250" y="92" font-size="12" fill="#6e6e78">per day</text>
-
-    <text x="456" y="32" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">CURRENT STREAK</text>
-    <text x="456" y="70" font-size="30" font-weight="700" fill="#f5f5f7">${streakText}</text>
-    <text x="456" y="92" font-size="12" fill="#6e6e78">in a row</text>
-
-    <text x="662" y="32" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">TOP LANGUAGE</text>
-    <text x="662" y="70" font-size="26" font-weight="700" fill="#f5f5f7">${topLanguage}</text>
-    <text x="662" y="92" font-size="12" fill="#6e6e78">by bytes</text>
+    <circle cx="68" cy="58" r="25" fill="#12141c" stroke="#262a38"/>
+    <text x="68" y="67" text-anchor="middle" font-size="22" font-weight="700" fill="#86b0ff">${initial}</text>
+    <text x="108" y="53" font-size="24" font-weight="700" fill="#f5f5f7">${name}</text>
+    <text x="108" y="76" font-size="13" fill="#8b8d97">@${login} · ${TAGLINE}</text>
+    <text x="856" y="54" text-anchor="end" font-size="12" fill="#6f7280">github.com/${login}</text>
   </g>
 
-  <line x1="32" y1="116" x2="868" y2="116" stroke="#1f1f27"/>
+  <line x1="32" y1="102" x2="868" y2="102" stroke="#1c1d26"/>
 
-  <text x="44" y="144" font-family="${FONT}" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">LANGUAGES</text>
-
-  <g font-family="${FONT}" font-size="13" fill="#c9c9d1">
-${rows}
+  <g font-family="${FONT}">
+${statSvg}
   </g>
 
-  <text x="32" y="278" font-family="${FONT}" font-size="11" fill="#55555f">github.com/${escapeXml(LOGIN)}</text>
-  <text x="868" y="278" text-anchor="end" font-family="${FONT}" font-size="11" fill="#55555f">mostly private work</text>
+  <line x1="32" y1="208" x2="868" y2="208" stroke="#1c1d26"/>
+
+  <g font-family="${FONT}">
+    <text x="44" y="238" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">ACTIVITY</text>
+    <text x="${gridRight}" y="238" text-anchor="end" font-size="10" fill="#565966">last ${WEEKS_SHOWN} weeks</text>
+${labels.join("\n")}
+${cells.join("\n")}
+    <text x="520" y="238" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">LANGUAGES</text>
+    <text x="856" y="238" text-anchor="end" font-size="10" fill="#565966">by bytes</text>
+${langSvg}
+  </g>
+
+  <line x1="32" y1="398" x2="868" y2="398" stroke="#1c1d26"/>
+  <g font-family="${FONT}" font-size="11" fill="#565966">
+    <text x="32" y="418">${footerLeft}</text>
+    <text x="868" y="418" text-anchor="end">updated ${dateText(updated)}</text>
+  </g>
 </svg>
 `;
 }
@@ -274,18 +421,21 @@ async function main() {
 
   if (!input && !TOKEN) {
     console.warn(
-      "PROFILE_TOKEN is not set; leaving card.svg unchanged. Add a token with private repository read access to let the workflow refresh it.",
+      "No token is set; leaving card.svg unchanged. Set PROFILE_TOKEN to a token with private repository read access so private work is counted.",
     );
     return;
   }
+  if (!input && !PROFILE_TOKEN && FALLBACK_TOKEN) {
+    console.warn(
+      "PROFILE_TOKEN is not set. Using GITHUB_TOKEN, so private contributions and private repositories are not counted. Add a PROFILE_TOKEN secret to include them.",
+    );
+  }
 
-  const stats = input
-    ? JSON.parse(await readFile(input, "utf8"))
-    : await collectStats();
+  const stats = input ? JSON.parse(await readFile(input, "utf8")) : await collectStats();
 
   await writeFile(CARD, buildCard(stats), "utf8");
   console.log(
-    `wrote ${CARD}: ${number.format(stats.week)} this week, ${Number(stats.average).toFixed(1)}/day, ${stats.streak}-day streak, ${stats.topLanguage}`,
+    `wrote ${CARD}: ${number.format(stats.week ?? 0)} this week, ${Number(stats.average ?? 0).toFixed(1)}/day, ${stats.streak ?? 0}-day streak, top language ${stats.topLanguage ?? "none"}`,
   );
 }
 
