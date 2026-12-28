@@ -29,14 +29,20 @@ jobs:
         with:
           node-version: "22"
 
-      # PROFILE_TOKEN is optional. Add a repository secret named PROFILE_TOKEN
-      # (a personal access token that can read your private repositories) so the
-      # card counts private work. Without it the built-in GITHUB_TOKEN is used
-      # and the card shows public data only.
+      - name: Check the token
+        env:
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_TOKEN" ]; then
+            echo "::error::PROFILE_TOKEN is missing. The built-in GITHUB_TOKEN gets 0 contributions from the GraphQL API, so the card cannot refresh without a real token."
+            echo "Add a repository secret named PROFILE_TOKEN at https://github.com/izzv/izzv/settings/secrets/actions/new"
+            echo "Use a personal access token that can read private repositories and your profile (a classic token with repo and read:user scopes)."
+            exit 1
+          fi
+
       - name: Refresh the card
         env:
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
-          GITHUB_TOKEN: ${{ github.token }}
           PROFILE_LOGIN: izzv
         run: node scripts/profile-card.mjs
 
