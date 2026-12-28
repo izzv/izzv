@@ -1,5 +1,6 @@
 <div align="center">
   <img src="card.svg" alt="owen's GitHub stats" width="100%">
+  <img src="now-playing.svg" alt="what owen is listening to right now" width="100%">
 </div>
 
 ## hey, i'm owen
