@@ -1,52 +1,257 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="288" viewBox="0 0 900 288" role="img" aria-label="izzv&apos;s GitHub stats: 135 contributions this week, 6.0 per day, a 3-day streak, top language JavaScript">
-  <rect width="900" height="288" rx="18" fill="#0d0d11"/>
-  <rect x="0.5" y="0.5" width="899" height="287" rx="17.5" fill="none" stroke="#1f1f27"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="436" viewBox="0 0 900 436" role="img" aria-label="owen (@izzv) on GitHub: 0 contributions in the last 12 months, 0 this week, 0.0 per day over the last 30 days, a 0-day current streak with a best of 0 days, top language JavaScript">
+  <title>owen (@izzv) on GitHub: 0 contributions in the last 12 months, 0 this week, 0.0 per day over the last 30 days, a 0-day current streak with a best of 0 days, top language JavaScript</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0e14"/>
+      <stop offset="1" stop-color="#090a0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="436" rx="20" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="899" height="435" rx="19.5" fill="none" stroke="#1f2029"/>
 
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="44" y="32" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">THIS WEEK</text>
-    <text x="44" y="70" font-size="30" font-weight="700" fill="#f5f5f7">135</text>
-    <text x="44" y="92" font-size="12" fill="#6e6e78">contributions</text>
-
-    <text x="250" y="32" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">DAILY AVERAGE</text>
-    <text x="250" y="70" font-size="30" font-weight="700" fill="#f5f5f7">6.0</text>
-    <text x="250" y="92" font-size="12" fill="#6e6e78">per day</text>
-
-    <text x="456" y="32" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">CURRENT STREAK</text>
-    <text x="456" y="70" font-size="30" font-weight="700" fill="#f5f5f7">3 days</text>
-    <text x="456" y="92" font-size="12" fill="#6e6e78">in a row</text>
-
-    <text x="662" y="32" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">TOP LANGUAGE</text>
-    <text x="662" y="70" font-size="26" font-weight="700" fill="#f5f5f7">JavaScript</text>
-    <text x="662" y="92" font-size="12" fill="#6e6e78">by bytes</text>
+    <circle cx="68" cy="58" r="25" fill="#12141c" stroke="#262a38"/>
+    <text x="68" y="67" text-anchor="middle" font-size="22" font-weight="700" fill="#86b0ff">O</text>
+    <text x="108" y="53" font-size="24" font-weight="700" fill="#f5f5f7">owen</text>
+    <text x="108" y="76" font-size="13" fill="#8b8d97">@izzv · discord bots and small web things</text>
+    <text x="856" y="54" text-anchor="end" font-size="12" fill="#6f7280">github.com/izzv</text>
   </g>
 
-  <line x1="32" y1="116" x2="868" y2="116" stroke="#1f1f27"/>
+  <line x1="32" y1="102" x2="868" y2="102" stroke="#1c1d26"/>
 
-  <text x="44" y="144" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6e6e78">LANGUAGES</text>
-
-  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c9c9d1">
-    <circle cx="50" cy="166" r="5" fill="#f1e05a"/>
-    <text x="66" y="171">JavaScript</text>
-    <rect x="210" y="159" width="560" height="8" rx="4" fill="#1b1b22"/>
-    <rect x="210" y="159" width="437" height="8" rx="4" fill="#f1e05a"/>
-    <text x="856" y="171" text-anchor="end" fill="#8b8d97">78%</text>
-    <circle cx="50" cy="198" r="5" fill="#3178c6"/>
-    <text x="66" y="203">TypeScript</text>
-    <rect x="210" y="191" width="560" height="8" rx="4" fill="#1b1b22"/>
-    <rect x="210" y="191" width="90" height="8" rx="4" fill="#3178c6"/>
-    <text x="856" y="203" text-anchor="end" fill="#8b8d97">16%</text>
-    <circle cx="50" cy="230" r="5" fill="#663399"/>
-    <text x="66" y="235">CSS</text>
-    <rect x="210" y="223" width="560" height="8" rx="4" fill="#1b1b22"/>
-    <rect x="210" y="223" width="34" height="8" rx="4" fill="#663399"/>
-    <text x="856" y="235" text-anchor="end" fill="#8b8d97">6%</text>
-    <circle cx="50" cy="262" r="5" fill="#6e6e78"/>
-    <text x="66" y="267">other</text>
-    <rect x="210" y="255" width="560" height="8" rx="4" fill="#1b1b22"/>
-    <rect x="210" y="255" width="8" height="8" rx="4" fill="#6e6e78"/>
-    <text x="856" y="267" text-anchor="end" fill="#8b8d97">0.2%</text>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="44" y="132" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">CONTRIBUTIONS</text>
+<text x="44" y="168" font-size="28" font-weight="700" fill="#f5f5f7">0</text>
+<text x="44" y="188" font-size="11" fill="#6f7280">last 12 months</text>
+<text x="206" y="132" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">THIS WEEK</text>
+<text x="206" y="168" font-size="28" font-weight="700" fill="#f5f5f7">0</text>
+<text x="206" y="188" font-size="11" fill="#6f7280">last 7 days</text>
+<text x="368" y="132" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">DAILY AVERAGE</text>
+<text x="368" y="168" font-size="28" font-weight="700" fill="#f5f5f7">0.0</text>
+<text x="368" y="188" font-size="11" fill="#6f7280">last 30 days</text>
+<text x="530" y="132" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">CURRENT STREAK</text>
+<text x="530" y="168" font-size="28" font-weight="700" fill="#f5f5f7">0 days</text>
+<text x="530" y="188" font-size="11" fill="#6f7280">in a row</text>
+<text x="692" y="132" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">BEST STREAK</text>
+<text x="692" y="168" font-size="28" font-weight="700" fill="#f5f5f7">0 days</text>
+<text x="692" y="188" font-size="11" fill="#6f7280">this year</text>
   </g>
 
-  <text x="32" y="278" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#55555f">github.com/izzv</text>
-  <text x="868" y="278" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#55555f">mostly private work</text>
+  <line x1="32" y1="208" x2="868" y2="208" stroke="#1c1d26"/>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="44" y="238" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">ACTIVITY</text>
+    <text x="482" y="238" text-anchor="end" font-size="10" fill="#565966">last 26 weeks</text>
+<text x="44" y="254" font-size="9" font-weight="600" letter-spacing="0.8" fill="#565966">JUL</text>
+<text x="112" y="254" font-size="9" font-weight="600" letter-spacing="0.8" fill="#565966">AUG</text>
+<text x="197" y="254" font-size="9" font-weight="600" letter-spacing="0.8" fill="#565966">SEP</text>
+<text x="265" y="254" font-size="9" font-weight="600" letter-spacing="0.8" fill="#565966">OCT</text>
+<text x="333" y="254" font-size="9" font-weight="600" letter-spacing="0.8" fill="#565966">NOV</text>
+<text x="418" y="254" font-size="9" font-weight="600" letter-spacing="0.8" fill="#565966">DEC</text>
+<rect x="44" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="44" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="44" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="44" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="44" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="44" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="44" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="61" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="61" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="61" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="61" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="61" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="61" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="61" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="78" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="78" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="78" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="78" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="78" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="78" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="78" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="95" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="95" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="95" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="95" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="95" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="95" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="95" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="112" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="112" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="112" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="112" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="112" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="112" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="112" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="129" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="129" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="129" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="129" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="129" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="129" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="129" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="146" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="146" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="146" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="146" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="146" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="146" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="146" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="163" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="163" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="163" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="163" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="163" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="163" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="163" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="180" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="180" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="180" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="180" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="180" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="180" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="180" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="197" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="197" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="197" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="197" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="197" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="197" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="197" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="214" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="214" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="214" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="214" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="214" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="214" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="214" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="231" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="231" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="231" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="231" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="231" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="231" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="231" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="248" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="248" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="248" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="248" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="248" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="248" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="248" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="265" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="265" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="265" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="265" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="265" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="265" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="265" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="282" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="282" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="282" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="282" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="282" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="282" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="282" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="299" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="299" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="299" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="299" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="299" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="299" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="299" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="316" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="316" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="316" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="316" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="316" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="316" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="316" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="333" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="333" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="333" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="333" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="333" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="333" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="333" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="350" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="350" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="350" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="350" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="350" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="350" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="350" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="367" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="367" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="367" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="367" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="367" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="367" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="367" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="384" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="384" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="384" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="384" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="384" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="384" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="384" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="401" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="401" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="401" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="401" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="401" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="401" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="401" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="418" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="418" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="418" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="418" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="418" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="418" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="418" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="435" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="435" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="435" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="435" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="435" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="435" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="435" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="452" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="452" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="452" y="298" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="452" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="452" y="332" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="452" y="349" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="452" y="366" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="469" y="264" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="469" y="281" width="13" height="13" rx="3" fill="#15161e"/>
+    <text x="520" y="238" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">LANGUAGES</text>
+    <text x="856" y="238" text-anchor="end" font-size="10" fill="#565966">by bytes</text>
+<circle cx="525" cy="269" r="5" fill="#f1e05a"/>
+<text x="540" y="273" font-size="13" fill="#d5d7de">JavaScript</text>
+<text x="856" y="273" text-anchor="end" font-size="12" fill="#8b8d97">44%</text>
+<rect x="520" y="280" width="336" height="7" rx="3.5" fill="#171821"/>
+<rect x="520" y="280" width="150.0" height="7" rx="3.5" fill="#f1e05a"/>
+<circle cx="525" cy="299" r="5" fill="#3178c6"/>
+<text x="540" y="303" font-size="13" fill="#d5d7de">TypeScript</text>
+<text x="856" y="303" text-anchor="end" font-size="12" fill="#8b8d97">39%</text>
+<rect x="520" y="310" width="336" height="7" rx="3.5" fill="#171821"/>
+<rect x="520" y="310" width="130.7" height="7" rx="3.5" fill="#3178c6"/>
+<circle cx="525" cy="329" r="5" fill="#663399"/>
+<text x="540" y="333" font-size="13" fill="#d5d7de">CSS</text>
+<text x="856" y="333" text-anchor="end" font-size="12" fill="#8b8d97">9%</text>
+<rect x="520" y="340" width="336" height="7" rx="3.5" fill="#171821"/>
+<rect x="520" y="340" width="29.9" height="7" rx="3.5" fill="#663399"/>
+<circle cx="525" cy="359" r="5" fill="#6e6e78"/>
+<text x="540" y="363" font-size="13" fill="#d5d7de">other</text>
+<text x="856" y="363" text-anchor="end" font-size="12" fill="#8b8d97">8%</text>
+<rect x="520" y="370" width="336" height="7" rx="3.5" fill="#171821"/>
+<rect x="520" y="370" width="25.5" height="7" rx="3.5" fill="#6e6e78"/>
+  </g>
+
+  <line x1="32" y1="398" x2="868" y2="398" stroke="#1c1d26"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#565966">
+    <text x="32" y="418">public data only · add PROFILE_TOKEN secret</text>
+    <text x="868" y="418" text-anchor="end">updated dec 28, 2026</text>
+  </g>
 </svg>
