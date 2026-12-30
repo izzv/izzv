@@ -23,7 +23,7 @@ behind them. the details are on [ryancan.cyou](https://ryancan.cyou).
 | **beadle** | moderation bot that keeps every action as a numbered case in one json file. automod, raid guard and anti-nuke. mit license. | [source](https://github.com/izzv/beadle) |
 | **stub** | self-hosted ticket bot: one button, private channels, html transcripts, one json file. no dashboard. mit license. | [source](https://github.com/izzv/stub) |
 | **weatherbuddie** | discord bot for weather. it is in the middle of a full rewrite. | [weatherbuddie.com](https://weatherbuddie.com) |
-| **Jewckle** | a client for flackle. | [source](https://github.com/izzv/Jewckle) |
+| **Raven** | a client for discord phoenix & electron| [github](https://github.com/ravenwo/raven) | [website](https://getraven.net) | 
 | **portfolio** | my site: projects, commissions and a guestbook. | [ryancan.cyou](https://ryancan.cyou) |
 
 ## tools i reach for
