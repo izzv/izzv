@@ -1,17 +1,5 @@
 #!/usr/bin/env node
-/**
- * Rebuilds `card.svg` from GitHub's own data.
- *
- * The profile repository only gets the SVG. This script is the source of that
- * SVG: it asks GraphQL for contributions and repository languages, then draws
- * the card with no header. Run it from the repository root:
- *
- *   PROFILE_TOKEN=... node scripts/profile-card.mjs
- *
- * It requires PROFILE_TOKEN, a personal access token that can read private
- * repositories, so private work is counted. The built-in GITHUB_TOKEN does not
- * work here: GitHub returns 0 contributions to it.
- */
+
 
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -322,11 +310,11 @@ export function buildCard(stats) {
   const gridRight = gridX + (columns || WEEKS_SHOWN) * pitch - (pitch - cell);
 
   const statColumns = [
-    { label: "CONTRIBUTIONS", value: number.format(year), sub: "last 12 months" },
-    { label: "THIS WEEK", value: number.format(week), sub: "last 7 days" },
-    { label: "DAILY AVERAGE", value: averageText, sub: "last 30 days" },
-    { label: "CURRENT STREAK", value: daysText(streak), sub: "in a row" },
-    { label: "BEST STREAK", value: daysText(bestStreak), sub: "this year" },
+    { label: "contributions", value: number.format(year), sub: "last 12 months" },
+    { label: "this week", value: number.format(week), sub: "last 7 days" },
+    { label: "daily average", value: averageText, sub: "last 30 days" },
+    { label: "current streak", value: daysText(streak), sub: "in a row" },
+    { label: "best streak", value: daysText(bestStreak), sub: "this year" },
   ];
   const statSvg = statColumns
     .map((stat, index) => {
