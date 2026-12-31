@@ -227,23 +227,24 @@
 <rect x="469" y="281" width="13" height="13" rx="3" fill="#15161e"/>
 <rect x="469" y="298" width="13" height="13" rx="3" fill="#15161e"/>
 <rect x="469" y="315" width="13" height="13" rx="3" fill="#15161e"/>
+<rect x="469" y="332" width="13" height="13" rx="3" fill="#15161e"/>
     <text x="520" y="238" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6f7280">LANGUAGES</text>
     <text x="856" y="238" text-anchor="end" font-size="10" fill="#565966">by bytes</text>
 <circle cx="525" cy="269" r="5" fill="#f1e05a"/>
 <text x="540" y="273" font-size="13" fill="#d5d7de">JavaScript</text>
 <text x="856" y="273" text-anchor="end" font-size="12" fill="#8b8d97">95%</text>
 <rect x="520" y="280" width="336" height="7" rx="3.5" fill="#171821"/>
-<rect x="520" y="280" width="320.6" height="7" rx="3.5" fill="#f1e05a"/>
+<rect x="520" y="280" width="319.9" height="7" rx="3.5" fill="#f1e05a"/>
 <circle cx="525" cy="299" r="5" fill="#3178c6"/>
 <text x="540" y="303" font-size="13" fill="#d5d7de">TypeScript</text>
 <text x="856" y="303" text-anchor="end" font-size="12" fill="#8b8d97">3%</text>
 <rect x="520" y="310" width="336" height="7" rx="3.5" fill="#171821"/>
-<rect x="520" y="310" width="10.8" height="7" rx="3.5" fill="#3178c6"/>
-<circle cx="525" cy="329" r="5" fill="#663399"/>
-<text x="540" y="333" font-size="13" fill="#d5d7de">CSS</text>
+<rect x="520" y="310" width="10.7" height="7" rx="3.5" fill="#3178c6"/>
+<circle cx="525" cy="329" r="5" fill="#e34c26"/>
+<text x="540" y="333" font-size="13" fill="#d5d7de">HTML</text>
 <text x="856" y="333" text-anchor="end" font-size="12" fill="#8b8d97">1%</text>
 <rect x="520" y="340" width="336" height="7" rx="3.5" fill="#171821"/>
-<rect x="520" y="340" width="6.0" height="7" rx="3.5" fill="#663399"/>
+<rect x="520" y="340" width="6.0" height="7" rx="3.5" fill="#e34c26"/>
 <circle cx="525" cy="359" r="5" fill="#6e6e78"/>
 <text x="540" y="363" font-size="13" fill="#d5d7de">other</text>
 <text x="856" y="363" text-anchor="end" font-size="12" fill="#8b8d97">1%</text>
@@ -254,6 +255,6 @@
   <line x1="32" y1="398" x2="868" y2="398" stroke="#1c1d26"/>
   <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#565966">
     <text x="32" y="418">mostly private work · refreshed daily</text>
-    <text x="868" y="418" text-anchor="end">updated dec 30, 2026</text>
+    <text x="868" y="418" text-anchor="end">updated dec 31, 2026</text>
   </g>
 </svg>
